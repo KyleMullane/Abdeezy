@@ -1,0 +1,7 @@
+Where does Command decouple UI from business logic in your codebase?
+
+The Command pattern decouples UI from business logic by encapsulating each user action as a separate Command object (like AddItemCommand or PayOrderCommand).
+
+Why is adapting the legacy printer better than changing your domain or vendor class?
+
+Adapting the legacy printer with an Adapter preserves the stability and integrity of both your domain model and the external legacy vendor class.

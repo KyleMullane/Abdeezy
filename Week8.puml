@@ -1,0 +1,43 @@
+@startuml
+actor Cashier
+
+participant "PosRemote\n(Invoker)" as Invoker
+participant "Command\n(e.g. AddItemCommand)" as Command
+participant "OrderService\n(Receiver)" as Receiver
+participant "ProductFactory"
+participant "Order"
+participant "PaymentStrategy"
+
+Cashier -> Invoker : pressButton(slot)
+activate Invoker
+
+Invoker -> Command : execute()
+activate Command
+
+Command -> Receiver : addItem(...) or pay(...)
+activate Receiver
+
+Receiver -> ProductFactory : createProduct()
+activate ProductFactory
+ProductFactory --> Receiver : Product
+deactivate ProductFactory
+
+Receiver -> Order : addLineItem(product)
+activate Order
+Order --> Receiver : confirmation
+deactivate Order
+    Receiver -> PaymentStrategy : processPayment()
+    activate PaymentStrategy
+    PaymentStrategy --> Receiver : paymentResult
+    deactivate PaymentStrategy
+
+Receiver --> Command : done
+deactivate Receiver
+
+Command --> Invoker : done
+deactivate Command
+
+Invoker --> Cashier : done
+deactivate Invoker
+
+@enduml
